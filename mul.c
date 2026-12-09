@@ -22,6 +22,29 @@ int is_mul(int M, int N, int A[N][M], int B[M][N], int C[N][N]);
 char mul_submit_desc[] = "Multiply submission";
 void mul_submit(int M, int N, int A[N][M], int B[M][N], int C[N][N])
 {
+    int ii, jj, k, i, j, hi;
+    int a[3], c[3][4];
+
+    for (ii = 0; ii < N; ii += 3) {
+        for (jj = 0; jj < N; jj += 4) {
+            hi = (ii + 3 < N) ? 3 : N - ii;
+            for (i = 0; i < hi; i++)
+                for (j = 0; j < 4; j++)
+                    c[i][j] = 0;
+
+            for (k = 0; k < M; k++) {
+                for (i = 0; i < hi; i++)
+                    a[i] = A[ii + i][k];
+                for (j = 0; j < 4; j++)
+                    for (i = 0; i < hi; i++)
+                        c[i][j] += a[i] * B[k][jj + j];
+            }
+
+            for (i = 0; i < hi; i++)
+                for (j = 0; j < 4; j++)
+                    C[ii + i][jj + j] = c[i][j];
+        }
+    }
 }
 
 /*
@@ -59,8 +82,6 @@ void registerFunctions()
 
 /*
  * is_mul - This helper function checks if C is the product of A and B.
- *     You can check the correctness of your multiply by calling it
- *     before returning from the multiply function.
  */
 int is_mul(int M, int N, int A[N][M], int B[M][N], int C[N][N])
 {
